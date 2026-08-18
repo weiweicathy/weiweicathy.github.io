@@ -1,244 +1,128 @@
-<!-- Generated with Claude -->
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Business Analytics Portfolio</title>
-
+    <meta name="description" content="Weiwei Xu's Master of Management in Analytics portfolio." />
+    <title>Weiwei Xu | MMA Portfolio</title>
     <style>
-      /* ============================================================
-       BASIC STYLES — students can tweak colors/fonts here
-       ============================================================ */
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      body {
-        font-family: Arial, Helvetica, sans-serif;
-        color: #222;
-        background: #f7f7f7;
-        line-height: 1.5;
-      }
-
-      .container {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 40px 20px;
-      }
-
-      /* ---------- HEADER (photo + name + subheading) ---------- */
-      header {
-        text-align: center;
-        margin-bottom: 30px;
-      }
-
-      /* Empty space for photo — replace with your own <img> if you like */
-      .photo {
-        width: 140px;
-        height: 140px;
-        border-radius: 50%;
-        background: #ddd;
-        border: 2px dashed #aaa;
-        margin: 0 auto 16px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #888;
-        font-size: 13px;
-      }
-
-      header h1 {
-        font-size: 28px;
-        margin-bottom: 6px;
-      } /* NAME */
-      header p {
-        font-size: 16px;
-        color: #555;
-      } /* EXPERIENCES */
-
-      /* ---------- TABS ---------- */
-      .tabs {
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-        margin-bottom: 24px;
-      }
-
-      .tab-button {
-        padding: 10px 22px;
-        border: 1px solid #ccc;
-        background: #fff;
-        cursor: pointer;
-        font-size: 15px;
-        border-radius: 4px;
-      }
-
-      .tab-button.active {
-        background: #2c3e50;
-        color: #fff;
-        border-color: #2c3e50;
-      }
-
-      /* ---------- TAB CONTENT ---------- */
-      .tab-content {
-        display: none;
-      }
-      .tab-content.active {
-        display: block;
-      }
-
-      .panel {
-        background: #fff;
-        border: 1px solid #eee;
-        border-radius: 6px;
-        padding: 24px;
-      }
-
-      /* ---------- PROJECT CARDS (1 x 3 grid) ---------- */
-      .cards {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-      }
-
-      .card {
-        border: 1px solid #eee;
-        border-radius: 6px;
-        overflow: hidden;
-        background: #fff;
-      }
-
-      /* Empty space for project photo */
-      .card-photo {
-        height: 120px;
-        background: #ddd;
-        border-bottom: 1px dashed #aaa;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #888;
-        font-size: 12px;
-      }
-
-      .card-text {
-        padding: 14px;
-      }
-      .card-text h3 {
-        font-size: 16px;
-        margin-bottom: 6px;
-      }
-      .card-text p {
-        font-size: 14px;
-        color: #555;
-      }
-      .profile-photo {
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center 30%;
-  display: block;
-  margin: 0 auto 25px;
-}
-
-      /* ---------- MOBILE: stack cards vertically ---------- */
-      @media (max-width: 640px) {
-        .cards {
-          grid-template-columns: 1fr;
-        }
-      }
+      :root { --navy: #12304a; --blue: #2d6d8b; --ink: #1e2b34; --muted: #60717d; --canvas: #f4f7f8; --line: #dfe7ea; --white: #ffffff; }
+      * { box-sizing: border-box; }
+      body { margin: 0; color: var(--ink); background: var(--canvas); font-family: Arial, Helvetica, sans-serif; line-height: 1.6; }
+      .container { max-width: 1020px; margin: 0 auto; padding: 56px 24px; }
+      header { display: grid; grid-template-columns: 160px 1fr; gap: 32px; align-items: center; padding: 36px; color: var(--white); background: linear-gradient(130deg, var(--navy), #1f556c); border-radius: 18px; box-shadow: 0 14px 35px rgba(18, 48, 74, 0.18); }
+      .profile-photo { width: 150px; height: 150px; object-fit: cover; object-position: center 30%; border: 4px solid rgba(255, 255, 255, 0.75); border-radius: 50%; }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 { margin-bottom: 6px; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
+      .headline { margin-bottom: 16px; font-size: 1.12rem; color: #e1f0f5; }
+      .contact { margin: 0; font-size: 0.95rem; }
+      .contact a { color: #fff; text-underline-offset: 3px; }
+      .tabs { display: flex; gap: 10px; margin: 32px 0 20px; }
+      .tab-button { padding: 10px 18px; border: 1px solid #c9d7dc; border-radius: 999px; color: var(--navy); background: var(--white); font: inherit; font-weight: 700; cursor: pointer; transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease; }
+      .tab-button:hover { transform: translateY(-1px); }
+      .tab-button.active { border-color: var(--navy); color: var(--white); background: var(--navy); }
+      .tab-content { display: none; }
+      .tab-content.active { display: block; animation: appear 0.25s ease-out; }
+      @keyframes appear { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+      .panel, .card { background: var(--white); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 22px rgba(24, 55, 71, 0.06); }
+      .panel { padding: 30px; }
+      .intro { max-width: 800px; margin-bottom: 28px; font-size: 1.08rem; }
+      .career-interests { margin: 0 0 28px; padding: 20px 22px; border-left: 4px solid var(--blue); border-radius: 0 10px 10px 0; background: #eef6f8; }
+      .career-interests h2 { margin-bottom: 7px; font-size: 1.1rem; }
+      .career-interests p { margin-bottom: 0; font-size: 1rem; }
+      h2 { margin-bottom: 16px; color: var(--navy); font-size: 1.35rem; }
+      .details { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+      .detail-list { padding: 0; margin: 0; list-style: none; }
+      .detail-list li { padding: 12px 0; border-top: 1px solid var(--line); }
+      .detail-list li:first-child { border-top: 0; }
+      .detail-list strong { display: block; color: var(--navy); }
+      .detail-list span { color: var(--muted); font-size: 0.94rem; }
+      .experience { margin-top: 30px; padding-top: 28px; border-top: 1px solid var(--line); }
+      .experience-list { display: grid; gap: 18px; }
+      .experience-item { padding: 20px; border-left: 4px solid var(--blue); border-radius: 0 10px 10px 0; background: #f7fafb; }
+      .experience-item h3 { margin-bottom: 3px; color: var(--navy); font-size: 1.05rem; }
+      .experience-item .role { margin-bottom: 10px; color: var(--muted); font-size: 0.92rem; font-weight: 700; }
+      .experience-item p { margin-bottom: 0; font-size: 0.95rem; }
+      .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+      .skill { padding: 6px 11px; border-radius: 999px; color: #15506b; background: #e6f2f5; font-weight: 700; font-size: 0.9rem; }
+      .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .internship-cards { grid-template-columns: repeat(2, 1fr); }
+      .card { overflow: hidden; }
+      .card-top { min-height: 104px; padding: 22px; color: var(--white); background: linear-gradient(135deg, #2d6d8b, #12304a); }
+      .card:nth-child(2) .card-top { background: linear-gradient(135deg, #78653c, #3c6f70); }
+      .card:nth-child(3) .card-top { background: linear-gradient(135deg, #5a607c, #346887); }
+      .card-top p { margin: 0; color: #e7f0f3; font-size: 0.9rem; }
+      .card-text { padding: 22px; }
+      .card-text h3 { margin-bottom: 10px; color: var(--navy); line-height: 1.3; font-size: 1.05rem; }
+      .card-text p { margin-bottom: 0; color: #4c5d67; font-size: 0.94rem; }
+      footer { padding: 28px 4px 0; color: var(--muted); font-size: 0.8rem; text-align: center; }
+      @media (max-width: 720px) { .container { padding: 24px 16px; } header { grid-template-columns: 1fr; gap: 18px; padding: 30px 24px; text-align: center; } .profile-photo { margin: 0 auto; } .details, .cards, .internship-cards { grid-template-columns: 1fr; } }
     </style>
   </head>
-
   <body>
-    <div class="container">
-      <!-- ============================================================
-         HEADER: photo, name, experiences
-         ============================================================ -->
+    <main class="container">
       <header>
-        <!-- Replace this div with <img src="your-photo.jpg" class="photo"> -->
-        <img src="/Users/xuweiwei/Desktop/mma/weiweicathy.github.io/image/Photo.png" alt="Weiwei Xu" class="profile-photo">
-
-        <h1>Your Name</h1>
-        <p>Business Analyst · SQL · Python · Tableau</p>
+        <img src="image/Photo.png" alt="Portrait of Weiwei Xu" class="profile-photo" />
+        <div>
+          <h1>Weiwei Xu</h1>
+          <p class="headline">McGill Desautels · Master of Management in Analytics</p>
+          <p class="contact"><a href="mailto:yzxuweiwei@gmail.com">yzxuweiwei@gmail.com</a> · Montreal, Canada</p>
+        </div>
       </header>
-
-      <!-- ============================================================
-         TABS
-         ============================================================ -->
-      <div class="tabs">
-        <button class="tab-button active" onclick="showTab('about')">
-          About Me
-        </button>
-        <button class="tab-button" onclick="showTab('projects')">
-          Projects
-        </button>
-      </div>
-
-      <!-- ---------- TAB 1: ABOUT ME ---------- -->
-      <div id="about" class="tab-content active">
+      <nav class="tabs" aria-label="Portfolio sections">
+        <button class="tab-button active" type="button" data-tab="about" aria-selected="true">About Me</button>
+        <button class="tab-button" type="button" data-tab="internships" aria-selected="false">Internships</button>
+        <button class="tab-button" type="button" data-tab="projects" aria-selected="false">Projects</button>
+      </nav>
+      <section id="about" class="tab-content active">
         <div class="panel">
-          <p>
-            Write a short introduction about yourself here — your background,
-            skills, and what kind of business analytics role you're looking for.
-          </p>
+          <p class="intro">I am a McGill University Master of Management in Analytics student with an undergraduate background in Statistics and Economics. I enjoy using data to turn complex business questions into clear, practical insights—from market research and financial modeling to forecasting and risk analysis.</p>
+          <div class="details">
+            <div>
+              <h2>Education</h2>
+              <ul class="detail-list">
+                <li><strong>McGill University</strong><span>Master of Management in Analytics (MMA) · Current student</span></li>
+                <li><strong>McGill University</strong><span>Undergraduate studies: Double Major in Statistics and Economics · 2023–2026</span></li>
+              </ul>
+            </div>
+            <div>
+              <h2>Skills</h2>
+              <div class="skills" aria-label="Skills">
+                <span class="skill">Python</span><span class="skill">R</span><span class="skill">Excel</span><span class="skill">ARIMA Modeling</span><span class="skill">PCA</span><span class="skill">Financial Modeling</span><span class="skill">Market Research</span><span class="skill">Mandarin</span><span class="skill">English</span>
+              </div>
+            </div>
+          </div>
+          <div class="career-interests">
+            <h2>Career Interests</h2>
+            <p>Business Analysis, Investment Banking, International Finance, Risk Analytics, Quantitative Finance, and Data Science.</p>
+          </div>
         </div>
-      </div>
-
-      <!-- ---------- TAB 2: PROJECTS ---------- -->
-      <div id="projects" class="tab-content">
+      </section>
+      <section id="internships" class="tab-content">
+        <div class="cards internship-cards">
+          <article class="card"><div class="card-top"><p>Industry Research · Shenzhen · 2025</p></div><div class="card-text"><h3>Minsheng Securities Co., Ltd.</h3><p><strong>Industry Research Intern, Telecommunications Group</strong></p><p>Estimated data-center market size using IT-load assumptions; built a GPU computing-center financial return model covering CAPEX, OPEX, cash flows, and payback period; and co-authored research on liquid-cooling technology and its Chinese market outlook.</p></div></article>
+          <article class="card"><div class="card-top"><p>Marketing Analysis · Changsha · 2023</p></div><div class="card-text"><h3>Shenzhen Skyworth-RGB Electronics</h3><p><strong>Marketing Department Intern</strong></p><p>Analyzed month-over-month and year-over-year regional market-share trends, identified mid-to-high-end market weaknesses, and compared Hisense and TCL to support product-positioning and promotional recommendations.</p></div></article>
+        </div>
+      </section>
+      <section id="projects" class="tab-content">
         <div class="cards">
-          <!-- CARD 1 -->
-          <div class="card">
-            <div class="card-photo">Project Image</div>
-            <div class="card-text">
-              <h3>Project Title</h3>
-              <p>Short description of what you did and the tools you used.</p>
-            </div>
-          </div>
-
-          <!-- CARD 2 -->
-          <div class="card">
-            <div class="card-photo">Project Image</div>
-            <div class="card-text">
-              <h3>Project Title</h3>
-              <p>Short description of what you did and the tools you used.</p>
-            </div>
-          </div>
-
-          <!-- CARD 3 -->
-          <div class="card">
-            <div class="card-photo">Project Image</div>
-            <div class="card-text">
-              <h3>Project Title</h3>
-              <p>Short description of what you did and the tools you used.</p>
-            </div>
-          </div>
+          <article class="card"><div class="card-top"><p>Machine Learning &amp; Modeling · 2025</p></div><div class="card-text"><h3>Financial Crisis Early-Warning System</h3><p>Built a data-driven framework using U.S. leverage and credit-spread indicators. A standardized risk index and dynamic threshold identified elevated risk before the 2008 financial crisis.</p></div></article>
+          <article class="card"><div class="card-top"><p>Time Series Analysis · 2025</p></div><div class="card-text"><h3>China GDP Forecasting, 1960–2024</h3><p>Applied transformation, differencing, and ARIMA modeling to forecast annual GDP and communicate long-term growth trends and uncertainty.</p></div></article>
+          <article class="card"><div class="card-top"><p>Data Analysis · R</p></div><div class="card-text"><h3>Olympic Medal Strength Index</h3><p>Used principal component analysis to build a composite performance index from Olympic medal statistics, enabling clearer cross-country comparisons.</p></div></article>
         </div>
-      </div>
-    </div>
-
-    <!-- ============================================================
-       SIMPLE TAB SWITCHING SCRIPT
-       ============================================================ -->
+      </section>
+      <footer>Built with HTML, CSS, and JavaScript. AI assistance was used for initial layout and copy editing; all portfolio content was reviewed by Weiwei Xu.</footer>
+    </main>
     <script>
-      function showTab(id) {
-        // hide all tab contents
-        document.querySelectorAll(".tab-content").forEach(function (el) {
-          el.classList.remove("active");
+      const buttons = document.querySelectorAll('.tab-button');
+      const panels = document.querySelectorAll('.tab-content');
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const tabId = button.dataset.tab;
+          buttons.forEach((item) => { item.classList.toggle('active', item === button); item.setAttribute('aria-selected', item === button); });
+          panels.forEach((panel) => panel.classList.toggle('active', panel.id === tabId));
         });
-        // remove active state from all buttons
-        document.querySelectorAll(".tab-button").forEach(function (btn) {
-          btn.classList.remove("active");
-        });
-        // show the selected tab + highlight the clicked button
-        document.getElementById(id).classList.add("active");
-        event.target.classList.add("active");
-      }
+      });
     </script>
   </body>
 </html>
