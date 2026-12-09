@@ -82,9 +82,8 @@
   .ready .line > span { transform: none; }
   .ready .line:nth-child(2) > span { transition-delay: .12s; }
   .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-style: italic; padding-right: .06em; }
-  .face { display: inline-block; vertical-align: -0.06em; width: 1.5em; height: .78em; margin: 0 .08em; border-radius: 999px; overflow: hidden; background: var(--sea-dk); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); transition: width .6s cubic-bezier(.19,1,.22,1); }
-  .face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
-  .hero h1:hover .face { width: 2.15em; }
+  .face { display: inline-block; vertical-align: -0.06em; width: 1.5em; height: .78em; margin: 0 .08em; border-radius: 999px; overflow: hidden; background: var(--sea-dk); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+  .face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
   .hero-foot { max-width: 560px; opacity: 0; transform: translateY(16px); transition: opacity 1s ease .5s, transform 1s cubic-bezier(.19,1,.22,1) .5s; }
   .ready .hero-foot { opacity: 1; transform: none; }
   .lede { font-size: clamp(1.15rem, 1.9vw, 1.4rem); line-height: 1.5; color: var(--text); margin: 0 0 1.75rem; max-width: 34ch; }
@@ -132,12 +131,14 @@
   .card dd b { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; color: var(--ink); }
 
   /* Experience */
-  .role { display: grid; grid-template-columns: 180px 1fr auto; gap: 2rem; padding: 2.1rem 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .role { display: grid; grid-template-columns: 180px 1fr; gap: 2rem; padding: 2.1rem 0; border-bottom: 1px solid var(--line); align-items: start; }
   .role .when { color: var(--muted); font-size: .9375rem; padding-top: .55rem; }
   .role h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.1; margin: 0 0 .3rem; }
-  .role .org { color: var(--muted); margin: 0 0 .7rem; }
-  .role p:last-child { margin: 0; max-width: 56ch; }
-  .live { display: inline-flex; align-items: center; gap: .5rem; padding: .3rem .8rem; border-radius: 999px; background: #F7EEDD; color: #7A5A23; font-size: .8125rem; font-weight: 600; white-space: nowrap; margin-top: .45rem; }
+  .role .org { color: var(--sea); font-weight: 500; font-size: 1.05rem; margin: 0 0 .8rem; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+  .role ul { margin: 0; padding-left: 1.1rem; max-width: 62ch; }
+  .role li { margin-bottom: .35rem; }
+  .role li::marker { color: var(--sand); }
+  .live { display: inline-flex; align-items: center; gap: .5rem; padding: .3rem .8rem; border-radius: 999px; background: #F7EEDD; color: #7A5A23; font-size: .8125rem; font-weight: 600; white-space: nowrap; }
   .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--sand); animation: glow 2.2s ease-out infinite; }
   @keyframes glow { 0% { box-shadow: 0 0 0 0 rgba(217,180,122,.8); } 100% { box-shadow: 0 0 0 10px rgba(217,180,122,0); } }
 
@@ -197,7 +198,6 @@
     .about { grid-template-columns: 1fr; }
     .role { grid-template-columns: 1fr; gap: .4rem; }
     .role .when { padding-top: 0; }
-    .live { justify-self: start; }
     .proj-head { grid-template-columns: 40px 1fr 44px; }
     .proj-head .stage { display: none; }
     .proj-inner { grid-template-columns: 1fr; }
@@ -225,7 +225,7 @@
     <nav aria-label="Main">
       <ul>
         <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
+        <li><a href="#experience">Internships</a></li>
         <li><a href="#work">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -250,13 +250,14 @@
 
     <div class="wrap">
       <h1 id="hi">
-        <span class="line"><span>Hi, I'm <span class="face"><img src="image/Photo.png" alt="Weiwei Xu" width="170" height="88"></span></span></span>
+        <span class="line"><span>Hi, I'm <span class="face"><img src="image/headshot.jpg" alt="Weiwei Xu" width="800" height="416"></span></span></span>
         <span class="line"><span><span class="grad">Weiwei.</span></span></span>
       </h1>
       <div class="hero-foot">
-        <p class="lede">I study analytics at McGill and turn data into practical decisions, especially in operations, finance and manufacturing.</p>
+        <p class="lede">I study analytics at McGill and turn data into practical decisions. I'm especially interested in operations, finance, manufacturing and energy.</p>
         <div class="actions">
-          <a class="pill main magnetic" href="#work">See my projects</a>
+          <a class="pill main magnetic" href="#experience">Internships</a>
+          <a class="pill main magnetic" href="#work">Projects</a>
           <a class="pill magnetic" href="https://www.linkedin.com/in/weiweixu-cathy">LinkedIn</a>
           <a class="pill magnetic" href="https://github.com/weiweicathy">GitHub</a>
         </div>
@@ -292,31 +293,47 @@
     </div>
   </section>
 
-  <!-- Experience -->
+  <!-- Internships -->
   <section class="block" id="experience" aria-labelledby="exp-title">
     <div class="wrap">
       <div class="reveal">
-        <p class="kicker">Experience</p>
-        <h2 id="exp-title">From production planning to <em>market research.</em></h2>
+        <p class="kicker">Internships</p>
+        <h2 id="exp-title">Where I've <em>worked.</em></h2>
       </div>
       <div class="panel reveal">
         <article class="role">
-          <p class="when">2026 to now</p>
+          <p class="when">Sept 2026 to now<br>Montréal</p>
           <div>
-            <h3>Modeler, Capstone Project</h3>
-            <p class="org">Trench Group, with McGill's Master of Management in Analytics</p>
-            <p>Building planning tools from production data: a scheduling model for winding and roving machines, an order-delay risk model, and machine-level capacity forecasts.</p>
+            <h3>Trench Group</h3>
+            <p class="org">Modeler, Capstone Project <span class="live">In progress</span></p>
+            <ul>
+              <li>Building a machine eligibility matrix from coil specifications and SAP routing data.</li>
+              <li>Designing a Python and OR-Tools CP-SAT scheduler for a 23-machine winding and roving operation, aiming for on-time delivery and better machine use.</li>
+              <li>Finding data gaps and clarifying machine constraints with the client.</li>
+            </ul>
           </div>
-          <span class="live">In progress</span>
         </article>
         <article class="role">
-          <p class="when">2025</p>
+          <p class="when">Sept to Dec 2025<br>Montréal</p>
           <div>
-            <h3>Industry Research Intern</h3>
-            <p class="org">Minsheng Securities, Telecommunications Group, Shenzhen</p>
-            <p>Sized the data-center market, built a return model for a GPU computing center, and co-authored research on liquid cooling.</p>
+            <h3>McGill University</h3>
+            <p class="org">Team Mentor, Principles of Statistics I (MATH 203)</p>
+            <ul>
+              <li>Designed and gave the midterm and final exam review sessions, explaining key statistical concepts to undergraduate students.</li>
+            </ul>
           </div>
-          <span></span>
+        </article>
+        <article class="role">
+          <p class="when">May to Aug 2025<br>Shenzhen</p>
+          <div>
+            <h3>Minsheng Securities</h3>
+            <p class="org">Industry Research Intern, Telecommunications</p>
+            <ul>
+              <li>Modeled cash flows for leasing a GPU data center (CAPEX, OPEX, discounted cash flow), with payback periods of 2.3 and 2.6 years.</li>
+              <li>Benchmarked three liquid-cooling suppliers' FY2024 financials to flag investment risks.</li>
+              <li>Compared three liquid-cooling technologies and identified cold-plate cooling as the near-term opportunity.</li>
+            </ul>
+          </div>
         </article>
       </div>
     </div>
